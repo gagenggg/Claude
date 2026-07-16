@@ -1,0 +1,4 @@
+server.log
+*.db
+__pycache__/
+*.pyc
