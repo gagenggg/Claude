@@ -67,7 +67,7 @@ def activity():
         return err
     conn = get_db()
     rows = conn.execute(
-        "SELECT app_name, opened_at FROM phone_activity ORDER BY opened_at DESC LIMIT 100"
+        "SELECT app_name, opened_at FROM phone_activity ORDER BY opened_at DESC LIMIT 30"
     ).fetchall()
     conn.close()
     return jsonify([{"app": r["app_name"], "time": r["opened_at"]} for r in rows])
