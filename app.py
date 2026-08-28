@@ -48,11 +48,11 @@ def report():
         "INSERT INTO phone_activity (app_name, opened_at) VALUES (?, ?)",
         (app_name, now),
     )
-    # 小本本只留最近 100 条，旧的自动删掉
+    # 小本本只留最近 30 条，旧的自动删掉
     conn.execute("""
         DELETE FROM phone_activity
         WHERE id NOT IN (
-            SELECT id FROM phone_activity ORDER BY opened_at DESC LIMIT 100
+            SELECT id FROM phone_activity ORDER BY opened_at DESC LIMIT 30
         )
     """)
     conn.commit()
@@ -81,7 +81,7 @@ def activity_summary():
         return err
     conn = get_db()
     rows = conn.execute(
-        "SELECT app_name, opened_at FROM phone_activity ORDER BY opened_at DESC LIMIT 100"
+        "SELECT app_name, opened_at FROM phone_activity ORDER BY opened_at DESC LIMIT 30"
     ).fetchall()
     conn.close()
     if not rows:
